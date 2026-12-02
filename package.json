@@ -1,0 +1,19 @@
+{
+  "name": "osiso-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "osiso — the site. Articles on writing a system image and installing a system, plus the image catalog. Deployed to x-cmd.com/osiso.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "marked": "^15.0.7",
+    "wrangler": "^4.0.0",
+    "yaml": "^2.6.1"
+  }
+}

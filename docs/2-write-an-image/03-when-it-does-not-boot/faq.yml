@@ -1,0 +1,145 @@
+id: x-osiso-2-write-an-image-03-when-it-does-not-boot
+
+data:
+  - name:
+      en: the usual suspects
+      cn: 常见原因
+      ja: よくある原因
+    qa:
+      - id: boots-wrong-device
+        question:
+          en: The stick is fine but the machine boots its internal disk instead. What do I do?
+          cn: U 盘没问题，但机器启动了内置硬盘，该怎么办？
+          ja: USB メモリは正常なのに、マシンが内蔵ディスクを起動してしまう。どうすればいい？
+        answer:
+          en: >
+            This is the most common case by a wide margin, and it is a boot-order problem, not a broken
+            image. Open the one-time boot menu, which is F12 on ASUS, Acer, Dell, HP and Lenovo, F11 on
+            MSI and Gigabyte, Esc on many others, and Option on macOS. Select the stick by its model name.
+          cn: >
+            这是最常见的情况，遥遥领先，而且是启动顺序问题，不是镜像坏了。打开一次性启动菜单：华硕、宏碁、戴尔、惠普、联想是 F12，
+            微星、技嘉是 F11，其他不少机器是 Esc，苹果是 Option。然后按型号名选择 U 盘。
+          ja: >
+            群を抜いて最多の原因で、イメージの破損ではなく起動順序の問題です。ワンタイムブートメニューを開いてください。
+            ASUS、Acer、Dell、HP、Lenovo は F12、MSI と Gigabyte は F11、ほかの多くのマシンは Esc、Apple は Option です。
+            モデル名からメモリを選んでください。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/03-when-it-does-not-boot/en.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/cn.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/ja.md
+      - id: legacy-bios-uefi
+        question:
+          en: My machine says "No bootable device". How do I tell if it is legacy BIOS or UEFI?
+          cn: 机器显示「没有可引导设备」，我怎么判断它是传统 BIOS 还是 UEFI？
+          ja: マシンが「No bootable device」と表示します。レガシー BIOS ですか UEFI ですか、どう見分けますか？
+        answer:
+          en: >
+            On Linux, run ls /sys/firmware/efi. If that directory exists you booted UEFI; if it does not,
+            you booted legacy BIOS. An image with only an EFI bootloader will never boot on a legacy BIOS
+            machine, because the firmware never finds the file it expects.
+          cn: >
+            在 Linux 上执行 ls /sys/firmware/efi。该目录存在就是走了 UEFI，不存在就是走了传统 BIOS。
+            只带 EFI 引导加载器的镜像在传统 BIOS 机器上永远启动不了，因为固件根本找不到它期望的文件。
+          ja: >
+            Linux では `ls /sys/firmware/efi` を実行します。このディレクトリがあれば UEFI、なければレガシー BIOS で
+            起動したことになります。EFI ブートローダしか持たないイメージはレガシー BIOS のマシンでは決して起動しません。
+            ファームウェアが探しているファイルが見つからないからです。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/03-when-it-does-not-boot/en.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/cn.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/ja.md
+      - id: secure-boot
+        question:
+          en: The machine says "Security Violation" or "Verification failed". What is wrong?
+          cn: 机器显示「Security Violation」或「Verification failed」，怎么回事？
+          ja: 「Security Violation」や「Verification failed」と表示されます。どう言うのでしょうか？
+        answer:
+          en: >
+            Secure Boot is rejecting a bootloader that is not signed by a key the firmware trusts.
+            Most distributions ship a signed shim so their official images boot with Secure Boot on, but
+            self-built kernels and custom bootloader builds do not. Check the state with mokutil --sb-state.
+          cn: >
+            Secure Boot 拒绝了没有受信密钥签名的引导加载器。大多数发行版附带签名的 shim，所以官方镜像在 Secure Boot
+            开启时也能启动，但自己编译的内核和定制引导加载器没有这层。用 mokutil --sb-state 查状态。
+          ja: >
+            Secure Boot が、ファームウェアが信頼する鍵で署名されていないブートローダを拒否しています。多くの
+            ディストリビューションは署名付きの shim を同梱するので公式イメージは Secure Boot 有効のまま起動できますが、
+            自作カーネルや独自のブートローダ構築にはこの層がありません。状態は `mokutil --sb-state` で確認できます。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/03-when-it-does-not-boot/en.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/cn.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/ja.md
+  - name:
+      en: verifying and diagnosing
+      cn: 验证与诊断
+      ja: 検証と診断
+    qa:
+      - id: verify-the-write
+        question:
+          en: How do I check that the image was written to the stick correctly?
+          cn: 怎么检查镜像是不是正确写进了 U 盘？
+          ja: メモリへの書き込みが正しいか確認するには？
+        answer:
+          en: >
+            Read the stick back and compare the hash: sudo dd if=/dev/sdX bs=4M status=progress | sha256sum.
+            If the result matches the checksum published for the .iso file, the write was good. If it differs,
+            the write was bad and you should rewrite the stick.
+          cn: >
+            把 U 盘读回来比对哈希：sudo dd if=/dev/sdX bs=4M status=progress | sha256sum。
+            结果和官网公布的 .iso 文件校验和一致，说明写入正确；不一致就说明写入坏了，需要重写。
+          ja: >
+            メモリを読み戻してハッシュを比較します: `sudo dd if=/dev/sdX bs=4M status=progress | sha256sum`。
+            結果が公开されている `.iso` ファイルのチェックサムと一致すれば書き込みは正常です。異なるなら書き込みが悪く、
+            メモリを書き直す必要があります。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/03-when-it-does-not-boot/en.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/cn.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/ja.md
+      - id: apple-silicon-architecture
+        question:
+          en: Can an Apple Silicon Mac boot an x86_64 Linux image?
+          cn: Apple Silicon Mac 能启动 x86_64 的 Linux 镜像吗？
+          ja: Apple Silicon Mac で x86_64 の Linux イメージは起動できますか？
+        answer:
+          en: >
+            No. There is no BIOS compatibility layer on Apple Silicon, so an x86_64 image cannot run at all.
+            You need the arm64 build of the image. On Intel Macs the problem is different: they have legacy
+            BIOS firmware, and some older models will not boot a modern Linux ISO at all.
+          cn: >
+            不能。Apple Silicon 上没有 BIOS 兼容层，x86_64 镜像根本跑不起来。你需要 arm64 版本的镜像。
+            Intel Mac 则是另一个问题：它们用传统 BIOS 固件，有些较老型号完全无法启动现代 Linux ISO。
+          ja: >
+            できません。Apple Silicon には BIOS 互換層がないため、x86_64 のイメージはまったく動作しません。
+            arm64 のビルドが必要です。Intel Mac なら問題は別で、レガシー BIOS のファームウェアではなく，
+            古いモデルでは現代の Linux ISO をまったく起動できないことがあります。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/03-when-it-does-not-boot/en.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/cn.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/ja.md
+      - id: forum-post-checklist
+        question:
+          en: What should I include when asking for help on a forum?
+          cn: 在论坛上求助时应该贴出哪些信息？
+          ja: フォーラムで助けを求めるとき、何を書くべきですか？
+        answer:
+          en: >
+            Distribution and version, image file name and architecture, the writer used and its exact mode,
+            USB stick model and capacity, machine model, firmware mode, Secure Boot state, and the exact
+            error message. "It doesn't boot" alone is not a bug report and will get you no answers.
+          cn: >
+            发行版及版本、镜像文件名与架构、使用的写入工具及具体模式、U 盘型号与容量、机器型号、固件模式、
+            Secure Boot 状态，以及确切的错误信息。只说「启动不了」不算 bug 报告，只会换来没人回答。
+          ja: >
+            ディストリビューションとバージョン、イメージのファイル名とアーキテクチャ、使用した書き込みツールとモード、
+            USB メモリのモデルと容量、マシンのモデル、ファームウェアのモード、Secure Boot の状態、そして
+            正確なエラーメッセージです。「起動できない」だけでは bug report にならず、回答も得られません。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/03-when-it-does-not-boot/en.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/cn.md
+          - docs/2-write-an-image/03-when-it-does-not-boot/ja.md

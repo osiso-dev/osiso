@@ -1,0 +1,300 @@
+id: x-osiso-3-install-a-system-02-partition-and-install
+
+data:
+  - name:
+      en: the installer flow
+      cn: 安装器流程
+      ja: インストーラの流れ
+    qa:
+      - id: what-is-the-installers-flow
+        question:
+          en: What steps does a typical Linux installer go through?
+          cn: 典型的 Linux 安装器要走哪几步？
+          ja: 一般的な Linux インストーラはどの手順を踏むか？
+        answer:
+          en: >
+            Five steps, in this order on most distributions: language and
+            keyboard layout, network, disk setup, user account, and the file
+            copy itself. Ubuntu and Debian put the disk setup before the user
+            account, while Fedora reverses them. Nothing is written to disk
+            until the final confirmation, so a mistake on an earlier screen is
+            still recoverable.
+          cn: >
+            五步，在多数发行版上就是这个顺序：语言与键盘布局、网络、磁盘设置、
+            用户账户，然后是文件复制本身。Ubuntu 和 Debian 把磁盘设置放在用户账户
+            之前，Fedora 则相反。在最后确认之前不会有任何东西被写进磁盘，所以前面
+            几屏出错了还能补救。
+          ja: >
+            5 つの手順で、多くのディストリビューションではこの順だ: 言語とキーボード
+            レイアウト、ネットワーク、ディスク設定、ユーザーアカウント、そしてファイルの
+            コピー。Ubuntu と Debian はディスク設定をユーザーアカウントより先に置き、
+            Fedora は逆にする。最終確認までディスクに何も書き込まれないので、前の
+            画面でのミスはまだ取り消せる。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/02-partition-and-install/en.md
+          - docs/3-install-a-system/02-partition-and-install/cn.md
+          - docs/3-install-a-system/02-partition-and-install/ja.md
+
+      - id: should-i-erase-the-disk-or-partition-manually
+        question:
+          en: Should I erase the disk or partition manually?
+          cn: 我该选"清除整个磁盘"还是"手动分区"？
+          ja: ディスクの消去と手動パーティションのどちらを選ぶべきか？
+        answer:
+          en: >
+            Use "erase disk and install" on a fresh machine with no data; it
+            produces a correct layout in about a minute. Use manual
+            partitioning when the machine currently runs Windows, because
+            erasing the disk would destroy it and there is no undo. Manual
+            partitioning is also for unusual disk layouts or a deliberate split
+            of `/` and `/home`.
+          cn: >
+            没有数据的全新机器上，用"清除整个磁盘并安装"，大约一分钟就铺出一套正确
+            布局。机器现在跑着 Windows 的话必须用手动分区，因为清除磁盘会毁掉
+            Windows，而且没有后悔药。磁盘布局特殊、或者你有意把 `/` 和 `/home`
+            分开时，也该用手动分区。
+          ja: >
+            データのない真新しい機械では「ディスク全体を削除してインストール」を
+            使え。1 分で妥当なレイアウトができる。いま Windows が動いて
+            いる機械では手動パーティション一択だ。ディスクの消去は Windows を
+            破壊し、取り消せないからだ。特殊なディスク構成や、`/` と `/home` の
+            意図的な分割を予定する場合も手動分区を使う。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/02-partition-and-install/en.md
+          - docs/3-install-a-system/02-partition-and-install/cn.md
+          - docs/3-install-a-system/02-partition-and-install/ja.md
+
+      - id: how-big-should-the-esp-be
+        question:
+          en: How big should the EFI System Partition be, and what filesystem?
+          cn: EFI 系统分区要多大？用什么文件系统？
+          ja: EFI システムパーティションは有多大、用什么ファイルシステムか？
+        answer:
+          en: >
+            512 MB of FAT32, mounted at `/boot/efi`. FAT32 is required because
+            the UEFI specification only obliges the firmware to read FAT. Do
+            not format it as ext4 and do not make it larger than you need — the
+            classic failure is a 32 MB ESP that runs out of room when kernel
+            updates add new EFI binaries.
+          cn: >
+            512 MB 的 FAT32，挂载在 `/boot/efi`。必须是 FAT32，因为 UEFI 规范只要求
+            固件能读 FAT。不要格式化成 ext4，也不要做得比需要的大 —— 经典翻车
+            案例是一个 32 MB 的 ESP，内核更新往里塞新的 EFI 二进制时空间不够。
+          ja: >
+            512 MB の FAT32 を `/boot/efi` にマウントする。FAT32 でなければなら
+            ない。UEFI 仕様がファームウェアに読ませているのは FAT のみだからだ。
+            ext4 としてフォーマットするな。必要以上に大きくするな — 典型的な
+            失敗は 32 MB の ESP で、カーネル更新が新しい EFI バイナリを足す際に
+            スペースが足りなくなることだ。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/02-partition-and-install/en.md
+          - docs/3-install-a-system/02-partition-and-install/cn.md
+          - docs/3-install-a-system/02-partition-and-install/ja.md
+
+      - id: do-i-still-need-a-swap-partition
+        question:
+          en: Do I still need a swap partition in the 2020s?
+          cn: 现在还需要 swap 分区吗？
+          ja: 今も swap パーティションは要るのか？
+        answer:
+          en: >
+            Usually not. If you have 16 GB of RAM or more and do not hibernate,
+            create no swap partition and let the installer make a swap file —
+            that is the current default on Debian, Ubuntu and Fedora. With 8 GB of
+            RAM, or if you hibernate, make a swap partition of at least the size
+            of RAM, because hibernation writes to a partition that the firmware
+            reads directly. The old "swap = 2× RAM" rule is cargo cult.
+          cn: >
+            通常不需要。如果你有 16 GB 以上内存而且不休眠，就一个 swap 分区也别建，
+            让安装器建 swap 文件 —— 这已经是 Debian、Ubuntu 和 Fedora 的默认做法。
+            8 GB 内存的机器、或者要休眠的机器，建一个至少与内存等大的 swap 分区，
+            因为休眠要写进固件直接读取的分区。"swap = 2× 内存"的老规矩是 cargo cult。
+          ja: >
+            まず不要だ。RAM が 16 GB 以上でハイバネーションしないなら、swap
+            パーティションを一切作らず、インストーラに swap ファイルを作らせろ —
+            Debian、Ubuntu、Fedora の現在の既定がそうしている。8 GB の機械か、
+            ハイバネーションするなら、RAM 以上のサイズの swap パーティションを
+            作れ。ハイバネーションはファームウェアが直接読むパーティションに
+            書き込むからだ。古い「swap = 2× RAM」の則は cargo cult である。
+        confidence: 8
+        reference:
+          - docs/3-install-a-system/02-partition-and-install/en.md
+          - docs/3-install-a-system/02-partition-and-install/cn.md
+          - docs/3-install-a-system/02-partition-and-install/ja.md
+
+  - name:
+      en: disk layout and the summary screen
+      cn: 磁盘布局与摘要屏
+      ja: ディスクレイアウトと要約画面
+    qa:
+      - id: how-do-i-know-the-installer-will-erase-the-right-disk
+        question:
+          en: How do I know the installer will erase the right disk?
+          cn: 怎么确认安装器擦的是正确的磁盘？
+          ja: インストーラが正しいディスクを消すかどう確認するか？
+        answer:
+          en: >
+            Read the summary screen the installer shows before it writes
+            anything. It lists the disks, the partitions it will create, and
+            separately the partitions it will delete. If the disk list contains
+            a drive you did not expect — a second SSD, a mounted NAS, a data
+            disk — stop, go back, and unmount it first. The "will be deleted"
+            list gives you sizes but never tells you what the files contain.
+          cn: >
+            读安装器在写入任何东西之前显示的摘要屏。上面列出了磁盘、要创建的分区，
+            以及单独列出的将被删除的分区。如果磁盘列表里出现了你没预料到的盘 ——
+            第二块 SSD、挂载着的 NAS、数据盘 —— 停下，退回去，先卸载它。
+            "will be deleted"那一栏只给大小，绝不告诉你里面装的是什么。
+          ja: >
+            何かを書き込む前に、インストーラが表示する要約画面を読め。ディスク、
+            作成されるパーティション、そして別途「削除される」パーティションが並ぶ。
+            予期しないドライブ（2 枚目の SSD、マウント済みの NAS、データディスク）が
+            含まれていれば止めろ。戻って先にアンマウントする。「will be deleted」の
+            一覧はサイズを示すだけで、中身が何かは教えてくれない。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/02-partition-and-install/en.md
+          - docs/3-install-a-system/02-partition-and-install/cn.md
+          - docs/3-install-a-system/02-partition-and-install/ja.md
+
+      - id: what-partition-table-does-uefi-mode-need
+        question:
+          en: What partition table does the disk need in UEFI mode?
+          cn: UEFI 模式下磁盘需要什么分区表？
+          ja: UEFI モードではディスクにどのパーティションテーブルが必要か？
+        answer:
+          en: >
+            A GPT partition table with an EFI System Partition. In legacy BIOS
+            mode it must instead be an msdos/MBR table. Installers normally
+            detect the mode the live system booted in and get this right on
+            their own. The failure mode is a disk with an MBR table and no ESP,
+            which cannot boot in UEFI mode no matter how correct the rest of
+            the layout is — the machine reboots and falls back to the live
+            environment or the firmware boot menu.
+          cn: >
+            GPT 分区表加一个 EFI 系统分区。legacy BIOS 模式下则必须是 msdos/MBR
+            分区表。安装器通常能检测到 live 系统的启动模式，自己就会搞对。出错的
+            情形是磁盘有 MBR 表却没有 ESP —— 这种盘在 UEFI 模式下就是开不了机，
+            不管其余布局多正确，机器重启后会掉回 live 环境或固件启动菜单。
+          ja: >
+            GPT パーティションテーブルと EFI システムパーティションが必要だ。
+            legacy BIOS モードでは msdos/MBR テーブルになる。インストーラは通常
+            live システムがどのモードで起動したかを検出して自力で正解する。
+            失敗するのは MBR テーブルで ESP を持たないディスクだ — 残りの
+            レイアウトが完璧でも UEFI では起動できず、再起動すると live 環境か
+            ファームウェアのブートメニューに落ちる。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/02-partition-and-install/en.md
+          - docs/3-install-a-system/02-partition-and-install/cn.md
+          - docs/3-install-a-system/02-partition-and-install/ja.md
+
+      - id: how-do-i-dual-boot-linux-and-windows
+        question:
+          en: How do I dual-boot Linux and Windows safely?
+          cn: 怎么安全地做 Linux 与 Windows 双系统？
+          ja: Linux と Windows のデュアルブートをどう安全に行うか？
+        answer:
+          en: >
+            Shrink the Windows partition from inside Windows first — its disk
+            manager can do this reliably — then create a second NTFS partition
+            in the freed space and let the Linux installer use it. Shrinking a
+            partition from Linux is possible but delicate, because Linux
+            tools cannot resize an NTFS volume that Windows still has open in
+            a hibernated state. Fully shut Windows down with Shift + Shut down,
+            not the sleep button, before touching its partition from Linux.
+          cn: >
+            先在 Windows 里把 Windows 分区缩小 —— 用它自带的磁盘管理器最稳 —— 然后
+            在腾出的空间里建第二个 NTFS 分区，再让 Linux 安装器用它。从 Linux 里
+            缩分区是可行的但精细，因为 Linux 工具无法缩减一个被 Windows 以休眠
+            状态打开的 NTFS 卷。在从 Linux 动 Windows 分区之前，用 Shift + 关机
+            把它彻底关掉，而不是点睡眠按钮。
+          ja: >
+            まず Windows の中で Windows パーティションを縮小しろ — 内蔵のディスク
+            マネージャーが最も確実にやる — 空き領域に 2 つ目の NTFS パーティションを
+            作り、Linux インストーラにそれを使わせる。Linux から縮めることも可能
+            だが緻密だ。Linux のツールは Windows がハイバネーション状態で開いて
+            いる NTFS ボリュームをリサイズできない。Linux から Windows の
+            パーティションに触れる前に、スリープボタンではなく Shift + シャット
+            ダウンで完全終了させろ。
+        confidence: 8
+        reference:
+          - docs/3-install-a-system/02-partition-and-install/en.md
+          - docs/3-install-a-system/02-partition-and-install/cn.md
+          - docs/3-install-a-system/02-partition-and-install/ja.md
+
+      - id: how-do-i-install-openbsd-or-freebsd
+        question:
+          en: How does installing OpenBSD or FreeBSD differ from Linux?
+          cn: 装 OpenBSD 或 FreeBSD 和装 Linux 有什么不同？
+          ja: OpenBSD や FreeBSD のインストールは Linux とどう違うか？
+        answer:
+          en: >
+            There is no graphical installer. OpenBSD uses the `install` script
+            as root from the live environment, with a numbered menu of
+            sub-installers, and partitions with the interactive `diskpart`
+            editor. FreeBSD uses `bsdinstall`, a curses text menu by default,
+            and partitions with `gpart` and its scheme syntax. Partitioning is
+            manual by default on both. Upgrades are a separate command
+            entirely — `sysupgrade` on OpenBSD, `freebsd-update upgrade` on
+            FreeBSD — and never repartition or reinstall the base system.
+          cn: >
+            没有图形安装器。OpenBSD 用 live 环境里以 root 运行的 `install` 脚本，
+            给出一串编号的子安装器菜单，用交互式 `diskpart` 编辑器分区。FreeBSD
+            用 `bsdinstall`，默认是 curses 文本菜单，用 `gpart` 及其 scheme 语法
+            分区。两者的分区默认都是手动的。升级是完全不同的另一条命令 ——
+            OpenBSD 上是 `sysupgrade`，FreeBSD 上是 `freebsd-update upgrade` ——
+            而且绝不重新分区或重装基本系统。
+          ja: >
+            グラフィカルインストーラは存在しない。OpenBSD は live 環境から root で
+            実行する `install` スクリプトで、番号付きのサブインストーラのメニューを
+            出し、対話式の `diskpart` エディタでパーティションする。FreeBSD は
+            `bsdinstall`、既定は curses のテキストメニューで、`gpart` とその
+            scheme 構文でパーティションする。両者ともパーティショニングは既定で
+            手動だ。アップグレードはまったく別のコマンド — OpenBSD では
+            `sysupgrade`、FreeBSD では `freebsd-update upgrade` — で、
+            パーティションを作り直したりベースシステムを再インストールしたりする
+            しない。
+        confidence: 8
+        reference:
+          - docs/3-install-a-system/02-partition-and-install/en.md
+          - docs/3-install-a-system/02-partition-and-install/cn.md
+          - docs/3-install-a-system/02-partition-and-install/ja.md
+
+      - id: what-should-i-do-right-after-the-install
+        question:
+          en: What should I do in the first ten minutes after the install?
+          cn: 装完之后的头十分钟我该做什么？
+          ja: インストール直後の 10 分間、何をすべきか？
+        answer:
+          en: >
+            Reboot, remove the USB stick, and boot from the internal disk. Then
+            confirm the boot mode with `ls /sys/firmware/efi`, update the
+            packages with `apt update && apt upgrade -y` on Debian and Ubuntu
+            or `dnf update -y` on Fedora, install the drivers and codecs you
+            need, and check that the graphics are on a real driver rather than
+            a fallback — `lspci -k | grep -A 3 VGA` on Debian — because the
+            live environment hides a missing driver.
+          cn: >
+            重启，拔掉 U 盘，从内置硬盘启动。然后用 `ls /sys/firmware/efi` 确认
+            启动模式；跑一遍包更新 —— Debian 和 Ubuntu 上是
+            `apt update && apt upgrade -y`，Fedora 上是 `dnf update -y`；装上你
+            需要的驱动和编解码器；以及检查显卡是不是真的跑在正常驱动上而不是降级
+            路径 —— Debian 上用 `lspci -k | grep -A 3 VGA` —— 因为 live 环境会
+            把驱动缺失藏起来。
+          ja: >
+            再起動し、USB メモリを抜いて、内蔵ディスクから起動させろ。そして
+            `ls /sys/firmware/efi` で起動モードを確認し、パッケージを
+            アップデートする — Debian と Ubuntu では `apt update && apt
+            upgrade -y`、Fedora では `dnf update -y` — 必要なドライバとコーデックを
+            入れ、グラフィックスがフォールバックではなく本物のドライバで動いて
+            いるか確認する — Debian では `lspci -k | grep -A 3 VGA` — _distribution
+            live 環境は不在のドライバを巧みに隠してしまうからだ。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/02-partition-and-install/en.md
+          - docs/3-install-a-system/02-partition-and-install/cn.md
+          - docs/3-install-a-system/02-partition-and-install/ja.md

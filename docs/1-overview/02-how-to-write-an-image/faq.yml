@@ -1,0 +1,218 @@
+id: x-osiso-1-overview-02-how-to-write-an-image
+
+data:
+  - name:
+      en: preparing
+      cn: 准备工作
+      ja: 準備
+    qa:
+      - id: how-to-verify-the-image
+        question:
+          en: How do I check that the .iso file is not corrupted?
+          cn: 怎么确认 .iso 文件没有损坏？
+          ja: .iso ファイルが破損していないかどう確認するか
+        answer:
+          en: >
+            Compute the SHA-256 digest of the file and compare it with the value
+            published in the vendor's SHA256SUMS file. On macOS use
+            `shasum -a 256 file.iso`, on Linux `sha256sum file.iso`, and on
+            Windows `certutil -hashfile file.iso SHA256`. If the digests differ,
+            delete the file and download it again.
+          cn: >
+            计算文件的 SHA-256 摘要，与发行方 `SHA256SUMS` 文件里公布的值比对。
+            macOS 用 `shasum -a 256 file.iso`，Linux 用 `sha256sum file.iso`，
+            Windows 用 `certutil -hashfile file.iso SHA256`。摘要不一致就删掉文件
+            重新下载。
+          ja: >
+            ファイルの SHA-256 ダイジェストを計算し、発行元の `SHA256SUMS` に
+            記載された値と比較する。macOS は `shasum -a 256 file.iso`、Linux は
+            `sha256sum file.iso`、Windows は `certutil -hashfile file.iso SHA256`
+            を使う。ダイジェストが一致しなければファイルを削除して再ダウンロードする。
+        confidence: 9
+        reference:
+          - docs/1-overview/02-how-to-write-an-image/en.md
+          - docs/1-overview/02-how-to-write-an-image/cn.md
+          - docs/1-overview/02-how-to-write-an-image/ja.md
+
+      - id: which-usb-stick-to-pick
+        question:
+          en: What size USB stick do I need?
+          cn: U 盘要多大才够用？
+          ja: どのくらいのサイズの USB メモリが必要ですか
+        answer:
+          en: >
+            A modern desktop image is 2 to 7 GB, so use at least an 8 GB stick and
+            16 GB is more comfortable. Cheap 8 GB sticks are sometimes formatted
+            with a 4 GB partition table layout, so check the real capacity
+            reported by the OS before you start writing.
+          cn: >
+            现代桌面镜像是 2 到 7 GB，所以至少要 8 GB 的 U 盘，16 GB 会更宽裕。
+            有些便宜的 8 GB 盘出厂时用的是 4 GB 分区表布局，开始写入之前先看系统
+            报告的真实容量。
+          ja: >
+            現代のデスクトップイメージは 2〜7 GB なので、最低 8 GB、余裕があれば
+            16 GB。安い 8 GB の製品には 4 GB パーティションテーブルレイアウトの
+            ものがあるため、書き込む前に OS が報告する実容量を確認する。
+        confidence: 9
+        reference:
+          - docs/1-overview/02-how-to-write-an-image/en.md
+          - docs/1-overview/02-how-to-write-an-image/cn.md
+          - docs/1-overview/02-how-to-write-an-image/ja.md
+
+  - name:
+      en: the dangerous step
+      cn: 危险的那一步
+      ja: 危険なステップ
+    qa:
+      - id: how-do-i-pick-the-right-device
+        question:
+          en: How do I identify the right USB drive to write to?
+          cn: 怎么识别该写入哪一块 U 盘？
+          ja: 書き込み対象の USB メモリをどう特定するか
+        answer:
+          en: >
+            Identify the device by its size and model, never by its name, because
+            names are reassigned between reboots. On macOS use `diskutil list`, on
+            Linux use `lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS` and check the
+            TRAN column for `usb`, and on Windows open Disk Management and read
+            the size in GB under each disk. The internal drive usually appears
+            as disk0 on macOS and has `/` or `/home` mounted on Linux.
+          cn: >
+            靠容量和型号识别设备，绝不要靠名字，因为名字在重启之间会重新分配。macOS
+            用 `diskutil list`，Linux 用 `lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS`
+            并看 TRAN 列是否为 `usb`，Windows 打开磁盘管理看每块磁盘下面的 GB
+            容量。macOS 上内置硬盘通常是 disk0，Linux 上挂着 `/` 或 `/home` 的那块
+            就是内置盘。
+          ja: >
+            名前ではなくサイズとモデルでデバイスを見分ける。名前は再起動のたびに
+            割り当てが変わるため。macOS は `diskutil list`、Linux は
+            `lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS` で TRAN 列が `usb` か
+            確認し、Windows ではディスク管理で各ディスクの GB 容量を読む。macOS
+            では内蔵ディスクは通常 disk0、Linux では `/` や `/home` がマウント
+            されているドライブが内蔵ディスクである。
+        confidence: 9
+        reference:
+          - docs/1-overview/02-how-to-write-an-image/en.md
+          - docs/1-overview/02-how-to-write-an-image/cn.md
+          - docs/1-overview/02-how-to-write-an-image/ja.md
+
+      - id: will-writing-an-image-erase-my-data
+        question:
+          en: Does writing an image erase everything on the target device?
+          cn: 写入镜像会把目标设备上的东西全部清掉吗？
+          ja: イメージの書き込みは対象デバイスのデータをすべて消すか
+        answer:
+          en: >
+            Yes, everything. Writing an image overwrites the entire target
+            device — every partition and every file — and there is no undo. If
+            you select your internal drive by mistake, your running system is
+            destroyed in seconds. Identify the device by size and model, and
+            read the size out loud before typing it.
+          cn: >
+            会，全部。写入镜像会覆盖整个目标设备 —— 每一个分区、每一个文件 —— 没有
+            任何撤销。如果你误选了内置硬盘，正在运行的系统几秒内就没了。认设备要靠
+            容量和型号，敲名字之前把容量念出声。
+          ja: >
+            すべて消える。イメージの書き込みは対象デバイス全体を —— すべての
+            パーティションとすべてのファイルを —— 上書きし、取り消しはない。誤って
+            内蔵ディスクを選ぶと、動いているシステムは数秒で壊れる。サイズとモデル
+            でデバイスを見分け、入力前にサイズを声に出して確認する。
+        confidence: 9
+        reference:
+          - docs/1-overview/02-how-to-write-an-image/en.md
+          - docs/1-overview/02-how-to-write-an-image/cn.md
+          - docs/1-overview/02-how-to-write-an-image/ja.md
+
+      - id: when-is-the-write-finished
+        question:
+          en: Is the write finished when the system lets me eject the stick?
+          cn: 系统允许弹出 U 盘时，写入就完成了吗？
+          ja: システムが USB メモリの取り出しを許可したら書き込みは完了か
+        answer:
+          en: >
+            Not necessarily. On macOS the OS may permit ejection as soon as the
+            writer closes the file handle while caches still hold unflushed
+            blocks. Wait for the tool to report completion and run `sync` on
+            Linux before pulling the stick out, otherwise the tail of the image
+            can be corrupt and the stick may fail near the end of the boot.
+          cn: >
+            不一定。macOS 上只要写入工具关掉文件句柄，系统就可能允许你弹出，而缓存
+            里还有没落盘的块。要等工具自己报告完成，Linux 上再执行 `sync`，然后才
+            能拔出来，否则镜像尾部可能损坏，U 盘会在启动后段失败。
+          ja: >
+            そうとは言えない。macOS では書き込みツールがファイルハンドルを閉じた
+            時点で OS が取り出しを許可することがあり、キャッシュに未書き込みの
+            ブロックが残っている。ツールの完了報告を待ち、Linux では `sync` を実行
+            してから抜くと、イメージ末尾が壊れ、起動後盤で失敗することがある。
+        confidence: 8
+        reference:
+          - docs/1-overview/02-how-to-write-an-image/en.md
+          - docs/1-overview/02-how-to-write-an-image/cn.md
+          - docs/1-overview/02-how-to-write-an-image/ja.md
+
+  - name:
+      en: after the write
+      cn: 写入之后
+      ja: 書き込み後
+    qa:
+      - id: how-to-verify-the-write
+        question:
+          en: How do I check that the image was written correctly?
+          cn: 怎么确认镜像被正确写入了？
+          ja: イメージの書き込みが正しいかどう確認するか
+        answer:
+          en: >
+            Read the device back and compare it with the source, for example
+            `sudo dd if=/dev/sdb bs=4M count=1 | sha256sum` and the equivalent
+            for the first megabytes of the ISO. The key check is that the amount
+            of data read back matches the image size, since a write that stops
+            silently at 80 % produces a stick that boots into a broken
+            environment.
+          cn: >
+            把设备读回来和源文件对比，比如 `sudo dd if=/dev/sdb bs=4M count=1 |
+            sha256sum`，以及 ISO 开头 1 MB 的对应值。关键检查点是读回的数据量和镜像
+            大小一致，因为写到 80 % 就静默停下的写入会产出一根能启动但环境是坏的
+            U 盘。
+          ja: >
+            デバイスを読み戻してソースと比較する。たとえば
+            `sudo dd if=/dev/sdb bs=4M count=1 | sha256sum` と ISO の先頭 1 MB
+            の対応値。重要なのは読み戻したデータ量がイメージサイズと一致することで、
+            80 % で黙って止まった書き込みは起動できても環境が壊れた USB メモリを
+            生む。
+        confidence: 8
+        reference:
+          - docs/1-overview/02-how-to-write-an-image/en.md
+          - docs/1-overview/02-how-to-write-an-image/cn.md
+          - docs/1-overview/02-how-to-write-an-image/ja.md
+
+      - id: how-to-boot-from-the-stick
+        question:
+          en: How do I boot the machine from the USB stick?
+          cn: 怎么让机器从 U 盘启动？
+          ja: マシンを USB メモリから起動するには
+        answer:
+          en: >
+            Plug the stick in and use the firmware boot menu. The usual keys are
+            F12 on Dell and Lenovo, F9 on HP, Esc on some ASUS and Gigabyte
+            boards, F11 on some Samsung machines, or holding `opt` on macOS. Most
+            UEFI firmware lets you pick a one-time boot device there, which is
+            safer than changing the boot order permanently. If the machine boots
+            its internal drive anyway, the boot order still points at the hard
+            disk.
+          cn: >
+            插上 U 盘，用固件的启动菜单。常见按键：戴尔和联想 F12，惠普 F9，华硕和
+            技嘉部分主板 Esc，部分三星 F11，macOS 按住 `opt`。多数 UEFI 固件可以
+            在那里选一次性启动设备，比永久改启动顺序稳妥。如果机器还是从内置硬盘
+            启动，说明启动顺序仍然指向硬盘。
+          ja: >
+            USB メモリを挿し、ファームウェアのブートメニューを使う。キーは通常 Dell
+            と Lenovo が F12、HP が F9、一部の ASUS と Gigabyte のマザーボードが
+            Esc、一部の Samsung が F11、macOS では `opt` を押しながら。多くの
+            UEFI ファームウェアはそこで一時的な起動デバイスを選べ、起動順序を恒久的
+            に変えるより安全である。それでも内蔵ディスクから起動するなら、起動順序が
+            まだハードディスクを指している。
+        confidence: 8
+        reference:
+          - docs/1-overview/02-how-to-write-an-image/en.md
+          - docs/1-overview/02-how-to-write-an-image/cn.md
+          - docs/1-overview/02-how-to-write-an-image/ja.md

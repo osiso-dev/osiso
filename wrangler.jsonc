@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "osiso",
+  "main": "src/index.ts",
+  "account_id": "9b91040f4823535bef6af07dcc3f1e58",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // 文章正文与静态资源由构建产物提供；Worker 负责路由、页面外壳、
+  // 多语言切换，以及从数据仓实时取镜像目录。
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // 镜像目录页要实时读数据仓，所以所有请求先过 Worker；
+    // Worker 处理不了的再落到静态资源。
+    "run_worker_first": true
+  },
+
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+
+  // 生产域名。本仓是唯一绑这条 route 的 worker ——
+  // 2026-11-01 事故:同名 worker + 同 route 互相顶掉。别让第二个仓也绑它。
+  "routes": [
+    { "pattern": "x-cmd.com/osiso*", "zone_name": "x-cmd.com" },
+    { "pattern": "*.x-cmd.com/osiso*", "zone_name": "x-cmd.com" }
+  ]
+}

@@ -1,0 +1,172 @@
+id: x-osiso-1-overview-01-what-is-a-system-image
+
+data:
+  - name:
+      en: about system images
+      cn: 关于系统镜像
+      ja: システムイメージについて
+    qa:
+      - id: what-is-a-system-image
+        question:
+          en: What is a system image?
+          cn: 什么是系统镜像？
+          ja: システムイメージとは？
+        answer:
+          en: >
+            A system image is a single file that holds a snapshot of an entire
+            disk: a partition table, partitions, a bootloader, and an operating
+            system. Most are in the ISO 9660 format, often with an added UDF
+            layer. It is a container for a bootable disk, not a bootable disk
+            itself.
+          cn: >
+            系统镜像是一个文件，它保存了整块磁盘的快照：分区表、分区、引导程序和一套
+            操作系统。多数采用 ISO 9660 格式，通常还叠加一层 UDF。它是可启动磁盘的
+            容器，本身并不是可启动的磁盘。
+          ja: >
+            システムイメージは、ディスク全体のスナップショット（パーティションテーブル、
+            パーティション、ブートローダー、オペレーティングシステム）を含む 1 つの
+            ファイルである。多くは ISO 9660 形式であり UDF 層が追加されることもある。
+            ブート可能ディスクのコンテナであって、それ自体ではない。
+        confidence: 9
+        reference:
+          - docs/1-overview/01-what-is-a-system-image/en.md
+          - docs/1-overview/01-what-is-a-system-image/cn.md
+          - docs/1-overview/01-what-is-a-system-image/ja.md
+
+      - id: why-copying-the-iso-file-does-not-work
+        question:
+          en: Why can I not just copy the .iso file onto a USB stick?
+          cn: 为什么不能直接把 .iso 文件复制到 U 盘上？
+          ja: .iso ファイルを USB メモリにコピーするだけではなぜ駄目なのか
+        answer:
+          en: >
+            Boot firmware reads a boot sector from a disk layout (MBR or GPT),
+            not a filesystem. A file manager copy puts the .iso inside a data
+            partition as a plain file, so there is no boot sector for the
+            firmware to execute and the stick appears to be blank at boot.
+          cn: >
+            引导固件读取的是磁盘布局（MBR 或 GPT）上的引导扇区，而不是文件系统。用文件
+            管理器复制，只是把 .iso 当作普通文件放进数据分区，固件因此找不到可执行的
+            引导扇区，U 盘在启动时看起来就是空的。
+          ja: >
+            起動時のファームウェアは、ファイルシステムではなくディスクレイアウト
+            （MBR や GPT）上のブートセクタを読む。ファイルマネージャでコピーすると
+            .iso はデータパーティション内のただのファイルになり、実行すべきブート
+            セクタが存在しないため、起動時には空の USB メモリにしか見えない。
+        confidence: 9
+        reference:
+          - docs/1-overview/01-what-is-a-system-image/en.md
+          - docs/1-overview/01-what-is-a-system-image/cn.md
+          - docs/1-overview/01-what-is-a-system-image/ja.md
+
+      - id: iso-file-versus-bootable-usb-stick
+        question:
+          en: What is the difference between an ISO file and a bootable USB stick?
+          cn: ISO 文件和"可启动的 U 盘"有什么区别？
+          ja: ISO ファイルと「ブート可能な USB メモリ」の違いは何ですか
+        answer:
+          en: >
+            The ISO file is a filesystem image that has to be written onto a
+            device; the bootable USB stick is the result of that write. The
+            stick contains a real partition table and bootloader, which is what
+            the firmware needs. The ISO file is portable and reproducible; the
+            stick is a physical artefact you can lose or overwrite.
+          cn: >
+            ISO 文件是一个必须被写到设备上的文件系统镜像；可启动的 U 盘是写入的结果。
+            U 盘里有真正的分区表和引导程序，这才是固件需要的东西。ISO 文件可以随意
+            复制和复现，而 U 盘是一件会丢失、会被覆盖的实体物品。
+          ja: >
+            ISO ファイルはデバイスに書き込まれるべきファイルシステムイメージであり、
+            ブート可能な USB メモリはその書き込みの結果である。USB メモリには実際の
+            パーティションテーブルとブートローダーが入り、それがファームウェアに
+            要求される。ISO ファイルはポータブルで再現できるが、USB メモリは失ったり
+            上書きしたりしうる実体である。
+        confidence: 8
+        reference:
+          - docs/1-overview/01-what-is-a-system-image/en.md
+          - docs/1-overview/01-what-is-a-system-image/cn.md
+          - docs/1-overview/01-what-is-a-system-image/ja.md
+
+  - name:
+      en: practical concerns
+      cn: 实际注意事项
+      ja: 実際上の考慮点
+    qa:
+      - id: how-big-are-system-images
+        question:
+          en: How large is a modern system image?
+          cn: 现代的系统镜像有多大？
+          ja: 現代のシステムイメージはどれくらい大きいですか
+        answer:
+          en: >
+            A desktop image is typically 2 to 7 GB. Ubuntu Server is around 2 to
+            3 GB and minimal images such as Arch or Debian netinst are about 1
+            to 2 GB. Use a USB stick of at least 8 GB for a desktop image, and
+            16 GB is more comfortable.
+          cn: >
+            桌面镜像通常在 2 到 7 GB 之间。Ubuntu Server 大约 2 到 3 GB，Arch 或
+            Debian netinst 这类精简镜像约 1 到 2 GB。桌面镜像请准备至少 8 GB 的 U 盘，
+            16 GB 会更宽裕。
+          ja: >
+            デスクトップイメージは通常 2〜7 GB。Ubuntu Server は 2〜3 GB 程度、Arch や
+            Debian netinst のような最小構成は 1〜2 GB 程度。デスクトップイメージには
+            最低 8 GB、余裕があれば 16 GB の USB メモリを用意する。
+        confidence: 9
+        reference:
+          - docs/1-overview/01-what-is-a-system-image/en.md
+          - docs/1-overview/01-what-is-a-system-image/cn.md
+          - docs/1-overview/01-what-is-a-system-image/ja.md
+
+      - id: writing-versus-installing
+        question:
+          en: Is writing an image the same as installing a system?
+          cn: '“写入镜像”和“安装系统”是一回事吗？'
+          ja: イメージの書き込みとシステムのインストールは同じですか
+        answer:
+          en: >
+            No. Writing an image copies the image file onto the USB stick and
+            makes it bootable; it destroys the previous contents of the stick.
+            Installing a system is what the installer does after you boot from
+            that stick, and it is the step that repartitions and overwrites your
+            internal drive.
+          cn: >
+            不是。写入镜像是把镜像文件复制到 U 盘上，让它变成可启动的，这个过程会抹掉
+            U 盘原有内容。安装系统是从这根 U 盘启动之后由安装程序完成的，那一步才会
+            重新分区并覆盖你的内置硬盘。
+          ja: >
+            違う。イメージの書き込みはイメージファイルを USB メモリへコピーして起動可能
+            にする操作で、既存の USB メモリの中身は消える。システムのインストールは
+            その USB から起動したあとにインストーラが行う操作であり、内蔵ディスクを
+            再分割して上書きするのはこちらである。
+        confidence: 9
+        reference:
+          - docs/1-overview/01-what-is-a-system-image/en.md
+          - docs/1-overview/01-what-is-a-system-image/cn.md
+          - docs/1-overview/01-what-is-a-system-image/ja.md
+
+      - id: what-do-i-need-to-get-started
+        question:
+          en: What do I need before I start?
+          cn: 开始之前我需要准备什么？
+          ja: 始める前に何が必要ですか
+        answer:
+          en: >
+            Three things: the image file, verified against its published
+            checksum; a USB stick large enough to hold it, at least 8 GB for a
+            desktop image; and a writer, which may be a command-line tool, a GUI
+            tool or a built-in utility. Nothing else matters until all three are
+            in place.
+          cn: >
+            三样东西：已经用官方校验值核对过的镜像文件；容量足够的 U 盘，桌面镜像至少
+            8 GB；以及一个写入方式，命令行工具、图形工具或系统自带工具都可以。三样
+            都齐了，其他事情才有意义。
+          ja: >
+            3 つ。公開されているチェックサムと照合済みのイメージファイル、十分に大きい
+            USB メモリ（デスクトップイメージなら最低 8 GB）、そして書き込み手段
+            （コマンドライン、GUI、OS 標準のいずれでもよい）。3 つ揃うまで他のことは
+            意味がない。
+        confidence: 9
+        reference:
+          - docs/1-overview/01-what-is-a-system-image/en.md
+          - docs/1-overview/01-what-is-a-system-image/cn.md
+          - docs/1-overview/01-what-is-a-system-image/ja.md

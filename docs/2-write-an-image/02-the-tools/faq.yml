@@ -1,0 +1,151 @@
+id: x-osiso-2-write-an-image-02-the-tools
+
+data:
+  - name:
+      en: choosing a tool
+      cn: 选择工具
+      ja: ツールの選び方
+    qa:
+      - id: which-tool-should-i-use
+        question:
+          en: Which tool should I use to write an image?
+          cn: 我该用哪个工具写镜像？
+          ja: イメージの書き込みにはどのツールを使うべきか？
+        answer:
+          en: >
+            Use the GUI (balenaEtcher) if you want it to work and do not care what happens underneath.
+            Use dd or diskutil dd if you want to see exactly what is happening and can name your own
+            device. Use Ventoy if you carry several images and want one stick for all of them.
+          cn: >
+            想要它跑通、不关心底下发生什么，就用图形界面（balenaEtcher）。想亲眼看清楚发生了什么、并且能说出设备名，
+            就用 dd 或 diskutil dd。随身带着好几个镜像、想一根 U 盘通吃，就用 Ventoy。
+          ja: >
+            裏側で何が起きているかは気にせずただ動かしたいなら GUI (balenaEtcher)。誰がどう起きたか自分の目で確認したい、
+            そして自分のデバイス名を言えるなら `dd` か `diskutil dd`。複数のイメージを持ち歩き 1 本のメモリで全部賄いたいなら Ventoy。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/02-the-tools/en.md
+          - docs/2-write-an-image/02-the-tools/cn.md
+          - docs/2-write-an-image/02-the-tools/ja.md
+      - id: what-is-ventoy
+        question:
+          en: How is Ventoy different from the other tools?
+          cn: Ventoy 和其他工具有什么不同？
+          ja: Ventoy は他のツールとどう違うのか？
+        answer:
+          en: >
+            Ventoy does not write images at all. You install it once on a USB stick and it puts a
+            bootloader there that shows a menu of ISO files at boot. You then copy .iso files onto the
+            stick, usually onto a large exFAT partition, and they appear in that menu. One stick, many
+            images, at the cost of booting the ISO through Ventoy's own loader.
+          cn: >
+            Ventoy 根本不写镜像。你把它装一次到 U 盘上，它会放一个引导加载器进去，启动时显示 ISO 文件菜单。
+            之后你把 .iso 文件复制到 U 盘上（通常是一个大的 exFAT 分区），它们就出现在菜单里。一根 U 盘，多个镜像，
+            代价是 ISO 要经过 Ventoy 自己的加载器启动。
+          ja: >
+            Ventoy は镜像をまったく書きません。USB メモリに一度インストールすると、起動時に ISO ファイルの一覧メニューを出す
+            ブートローダが入ります。あとは `.iso` ファイルを (通常は大きめの exFAT パーティションに) コピーするだけで、
+            メニューに並びます。1 本のメモリに複数のイメージ。ただし ISO は Ventoy 自前のローダ経由で起動するぶんコストがあります。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/02-the-tools/en.md
+          - docs/2-write-an-image/02-the-tools/cn.md
+          - docs/2-write-an-image/02-the-tools/ja.md
+      - id: rufus-iso-vs-dd-mode
+        question:
+          en: Should I use Rufus in ISO Image mode or DD Image mode?
+          cn: Rufus 应该选 ISO 镜像模式还是 DD 镜像模式？
+          ja: Rufus は ISO イメージモードと DD イメージモードのどちらを使うべきか？
+        answer:
+          en: >
+            Use DD Image mode for a real installation. It writes the image byte for byte, so the stick
+            boots the same way the image was designed to boot, including on legacy BIOS. ISO Image mode
+            writes a UDF filesystem that Windows can browse after flashing, but the resulting stick only
+            boots under UEFI.
+          cn: >
+            真正安装请用 DD 镜像模式。它逐字节写入镜像，所以 U 盘的启动方式和镜像设计的一致，传统 BIOS 也能启动。
+            ISO 镜像模式写的是 UDF 文件系统，Windows 刷完后可以直接浏览，但产出的 U 盘只能在 UEFI 下启动。
+          ja: >
+            実際のインストールには DD イメージモードを使ってください。1 バイトずつイメージを書き込むので、メモリはイメージの
+            設計どおりに起動し、レガシー BIOS でも起動します。ISO イメージモードは Windows から閲覧できる UDF
+            ファイルシステムを書くため、できあがったメモリは UEFI でのみ起動します。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/02-the-tools/en.md
+          - docs/2-write-an-image/02-the-tools/cn.md
+          - docs/2-write-an-image/02-the-tools/ja.md
+  - name:
+      en: command line
+      cn: 命令行
+      ja: コマンドライン
+    qa:
+      - id: dd-mistakes
+        question:
+          en: What are the most common mistakes when using dd?
+          cn: 用 dd 时最常见的错误是什么？
+          ja: dd を使うときの一番よくある間違いは？
+        answer:
+          en: >
+            Writing to /dev/sdX1 instead of /dev/sdX, which destroys only the partition and leaves the
+            partition table and any old bootloader intact. And forgetting conv=fsync, which lets dd exit
+            before the OS has flushed its buffer cache to the USB controller, so pulling the stick early
+            gives you a truncated image.
+          cn: >
+            一是写成 /dev/sdX1 而不是 /dev/sdX，那只会毁掉分区，分区表和原有的引导加载器都还在，于是机器可能启动旧的那个。
+            二是忘了 conv=fsync，dd 会在操作系统把缓冲区刷到 USB 控制器之前就退出，提前拔掉 U 盘就得到一个被截断的镜像。
+          ja: >
+            ひとつは /dev/sdX1 と書いてしまうこと。これはパーティションだけを壊し、パーティションテーブルともともとの
+            ブートローダはそのまま残ります。もうひとつは conv=fsync を忘れること。OS がバッファキャッシュを USB
+            コントローラまでフラッシュする前に dd が終了するため、早めに抜くと切り詰められたイメージになります。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/02-the-tools/en.md
+          - docs/2-write-an-image/02-the-tools/cn.md
+          - docs/2-write-an-image/02-the-tools/ja.md
+      - id: macos-diskutil-dd
+        question:
+          en: Why does macOS need diskutil instead of plain dd?
+          cn: 为什么 macOS 需要用 diskutil 而不是普通的 dd？
+          ja: macOS で dd ではなく diskutil が必要なのはなぜ？
+        answer:
+          en: >
+            Two reasons. The r variants such as /dev/rdisk2 bypass the buffer cache and talk to the raw
+            device, which is several times faster. And macOS dd wants a lowercase m for megabytes where
+            Linux wants an uppercase M, so bs=4M on macOS means 4 blocks of 4 bytes. You also need
+            diskutil unmountDisk first, or the write fails with "resource busy".
+          cn: >
+            两个原因。一是 /dev/rdisk2 这类带 r 的变体绕过缓冲区缓存直接访问裸设备，快好几倍。二是 macOS 的 dd 要小写 m 表示兆字节，
+            Linux 要大写 M，所以 macOS 上 bs=4M 的意思是每块 4 字节。另外必须先执行 diskutil unmountDisk，
+            否则写入会报「资源忙」。
+          ja: >
+            理由は 2 つあります。/dev/rdisk2 のような r 変数はバッファキャッシュを迂回して RAW デバイスにアクセスするので数倍速いです。
+            また macOS の dd は Linux が大文字 M を要求するの逆に小文字 m を要求するため、macOS で bs=4M と書くと
+            4 バイトのブロックが 4 つになります。さらに先に diskutil unmountDisk が必要で、さもないと書き込みが
+            「resource busy」で失敗します。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/02-the-tools/en.md
+          - docs/2-write-an-image/02-the-tools/cn.md
+          - docs/2-write-an-image/02-the-tools/ja.md
+      - id: powershell-dd-alias
+        question:
+          en: Can I use dd in PowerShell on Windows?
+          cn: Windows 的 PowerShell 里能用 dd 吗？
+          ja: Windows の PowerShell で dd は使えるか？
+        answer:
+          en: >
+            No. The dd alias in PowerShell is Get-Content, which only reads files, not devices. To write
+            raw to a disk on Windows you need the device path \\.\PhysicalDriveN and a real file stream,
+            opened with [System.IO.File]::Open and written with $stream.Write.
+          cn: >
+            不能。PowerShell 里的 dd 别名是 Get-Content，只能读文件，不能写设备。在 Windows 上写裸设备需要用设备路径
+            \\.\PhysicalDriveN，配合真正的文件流：用 [System.IO.File]::Open 打开，用 $stream.Write 写入。
+          ja: >
+            できません。PowerShell の dd エイリアスは Get-Content で、ファイルを読み込むだけでデバイスは書き込めません。
+            Windows で RAW に書き込むにはデバイスパス \\.\PhysicalDriveN と実際のファイルストリームが要り、
+            [System.IO.File]::Open で開いて $stream.Write で書き込みます。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/02-the-tools/en.md
+          - docs/2-write-an-image/02-the-tools/cn.md
+          - docs/2-write-an-image/02-the-tools/ja.md

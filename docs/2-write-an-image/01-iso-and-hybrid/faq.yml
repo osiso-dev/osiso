@@ -1,0 +1,151 @@
+id: x-osiso-2-write-an-image-01-iso-and-hybrid
+
+data:
+  - name:
+      en: about hybrid images
+      cn: 关于混合镜像
+      ja: ハイブリッドイメージについて
+    qa:
+      - id: what-is-a-hybrid-image
+        question:
+          en: What is a hybrid image?
+          cn: 什么是混合镜像？
+          ja: ハイブリッドイメージとは？
+        answer:
+          en: >
+            A hybrid image is an ISO 9660 filesystem that also carries a disk structure: an MBR or GPT
+            partition table, an EFI System Partition, and a bootloader. The same file can be burned to a
+            DVD as an ordinary El Torito disc or written raw to a USB stick as an ordinary bootable disk.
+            Every major distribution ships hybrid images today.
+          cn: >
+            混合镜像既是 ISO 9660 文件系统，又带有一套磁盘结构：MBR 或 GPT 分区表、EFI 系统分区，以及一个引导加载器。
+            同一个文件既可以刻录成普通的 El Torito 光盘，也可以原样写入 U 盘成为普通的可启动磁盘。
+            现在所有主流发行版发的都是混合格式。
+          ja: >
+            ハイブリッドイメージとは、ISO 9660 ファイルシステムにディスク構造も併せ持つもの、すなわち MBR か GPT パーティションテーブル、
+            EFI システムパーティション、ブートローダが入ったファイルです。同じファイルが DVD に焼けば通常の El Torito ディスクになり、
+            USB メモリに raw で書けば通常の起動可能ディスクになります。今の主要なディストリビューションは皆これを配布しています。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/01-iso-and-hybrid/en.md
+          - docs/2-write-an-image/01-iso-and-hybrid/cn.md
+          - docs/2-write-an-image/01-iso-and-hybrid/ja.md
+      - id: why-copy-does-not-work
+        question:
+          en: Why does copying the .iso file to a USB stick not produce a bootable stick?
+          cn: 为什么把 .iso 文件复制到 U 盘不能得到可启动的 U 盘？
+          ja: .iso ファイルを USB メモリにコピーしても起動可能にならないのはなぜ？
+        answer:
+          en: >
+            A file copy writes the .iso as an ordinary file inside a data partition. The firmware does not
+            read filesystems at boot; it reads a partition table and then a boot sector or an EFI
+            executable. Nothing in a copied file provides either, so there is nothing to execute.
+          cn: >
+            文件复制只是把 .iso 当作一个普通文件写进数据分区。固件启动时读的不是文件系统，而是分区表，然后是引导扇区或 EFI 可执行文件。
+            复制过去的文件两者都不提供，自然没有东西可以执行。
+          ja: >
+            ファイルコピーは .iso をデータパーティション内のただのファイルとして書き込むだけです。ファームウェアは起動時に
+            ファイルシステムを読むのではなく、パーティションテーブルを読み、次にブートセクタか EFI 実行ファイルを読みます。
+            コピーされたファイルはどちらも用意しないので、実行する対象がありません。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/01-iso-and-hybrid/en.md
+          - docs/2-write-an-image/01-iso-and-hybrid/cn.md
+          - docs/2-write-an-image/01-iso-and-hybrid/ja.md
+      - id: what-firmware-reads
+        question:
+          en: What does the firmware actually read when booting from USB?
+          cn: 从 U 盘启动时，固件究竟读了什么？
+          ja: USB から起動するとき、ファームウェアは実際何を読むのか？
+        answer:
+          en: >
+            The MBR at LBA 0, which points at the GPT header and its partition list. The firmware then
+            looks for the EFI System Partition, a FAT32 partition of 512 MB to 2 GB, and reads the file
+            \EFI\BOOT\BOOTX64.EFI inside it. A legacy BIOS instead executes the boot code in the 512-byte
+            MBR at LBA 0 and chain-loads the first partition's bootloader.
+          cn: >
+            LBA 0 处的 MBR，它指向 GPT 头和分区列表。固件随后寻找 EFI 系统分区（512 MB 到 2 GB 的 FAT32 分区），
+            读出其中的 \EFI\BOOT\BOOTX64.EFI 文件。传统 BIOS 则执行 LBA 0 处 512 字节 MBR 里的引导代码，
+            再链式加载第一个分区的引导加载器。
+          ja: >
+            LBA 0 の MBR で、そこが GPT ヘッダとそのパーティション一覧を指します。ファームウェアは次に EFI システムパーティション
+            (512 MB から 2 GB の FAT32) を探し、中の \EFI\BOOT\BOOTX64.EFI を読みます。レガシー BIOS は LBA 0 の
+            512 バイト MBR にあるブートコードを実行し、1 番目のパーティションのブートローダへチェーンロードします。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/01-iso-and-hybrid/en.md
+          - docs/2-write-an-image/01-iso-and-hybrid/cn.md
+          - docs/2-write-an-image/01-iso-and-hybrid/ja.md
+  - name:
+      en: extensions and mounting
+      cn: 扩展机制与挂载
+      ja: 拡張機構とマウント
+    qa:
+      - id: rock-ridge-vs-joliet
+        question:
+          en: What is the difference between Rock Ridge and Joliet?
+          cn: Rock Ridge 和 Joliet 有什么区别？
+          ja: Rock Ridge と Joliet の違いは何ですか？
+        answer:
+          en: >
+            Both extend plain ISO 9660, which only supports uppercase 8.3 filenames and no permissions.
+            Rock Ridge adds long names up to 255 characters, POSIX mode bits, ownership and symlinks, and is
+            used by Linux and BSD. Joliet stores long names and UTF-16 in a parallel directory tree and is
+            preferred by Windows and macOS.
+          cn: >
+            两者都是对纯 ISO 9660 的扩展 —— 后者只支持大写 8.3 文件名且没有权限。Rock Ridge 增加最长 255 字符的长文件名、
+            POSIX mode 权限位、属主和符号链接，Linux 与 BSD 使用它。Joliet 在并行目录树里保存长文件名和 UTF-16，
+            Windows 与 macOS 优先使用它。
+          ja: >
+            どちらも素の ISO 9660 (大文字 8.3 形式の名前のみ、権限なし) の拡張です。Rock Ridge は最大 255 文字の長名、
+            POSIX モードビット、所有者、シンボリックリンクを追加し、Linux と BSD が使います。Joliet は並列のディレクトリツリーに
+            長名と UTF-16 を格納し、Windows と macOS が優先します。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/01-iso-and-hybrid/en.md
+          - docs/2-write-an-image/01-iso-and-hybrid/cn.md
+          - docs/2-write-an-image/01-iso-and-hybrid/ja.md
+      - id: why-macos-mount-differs
+        question:
+          en: Why does macOS mount an ISO differently from Linux?
+          cn: 为什么 macOS 挂载 ISO 的方式和 Linux 不一样？
+          ja: macOS の ISO マウントが Linux と異なるのはなぜ？
+        answer:
+          en: >
+            The file list is the same, but the metadata source differs. Linux uses Rock Ridge, so you get
+            long names, symlinks and 0755 permissions. macOS mounts the Joliet tree through the legacy HFS
+            layer, which has no place to store a mode bit, so long names appear but Unix permissions do not.
+          cn: >
+            文件列表是同一批，但元数据来源不同。Linux 走 Rock Ridge，所以有长文件名、符号链接和 0755 权限。
+            macOS 通过传统 HFS 层挂载 Joliet 树，HFS 没有地方存 mode 位，于是长文件名有，Unix 权限没有。
+          ja: >
+            ファイル一覧は同じですが、メタデータの出所が異なります。Linux は Rock Ridge を使うため長名、シンボリックリンク、
+            0755 の権限が得られます。macOS は Joliet ツリーをレガシー HFS 層経由でマウントし、HFS にはモードビットを
+            格納する場所がないため、長名は出ても Unix 権限は出ません。
+        confidence: 8
+        reference:
+          - docs/2-write-an-image/01-iso-and-hybrid/en.md
+          - docs/2-write-an-image/01-iso-and-hybrid/cn.md
+          - docs/2-write-an-image/01-iso-and-hybrid/ja.md
+      - id: non-hybrid-image
+        question:
+          en: What does it mean if my image is not a hybrid image?
+          cn: 我的镜像不是混合镜像，意味着什么？
+          ja: イメージがハイブリッドでなければどういう意味ですか？
+        answer:
+          en: >
+            It has no partition table, no EFI System Partition and no boot code in the MBR, so writing it
+            with dd produces a stick that will not boot. Rufus and balenaEtcher add the missing boot
+            sectors themselves, so use one of them for a non-hybrid ISO.
+          cn: >
+            它没有分区表、没有 EFI 系统分区，MBR 里也没有引导代码，所以用 dd 写出来的 U 盘无法启动。
+            Rufus 和 balenaEtcher 会自己补上缺失的引导扇区，所以非混合镜像要用这两个工具之一。
+          ja: >
+            パーティションテーブルも EFI システムパーティションも MBR のブートコードも無いので、dd で書くと起動しないメモリに
+            なります。Rufus と balenaEtcher は欠けたブートセクタを自分で書き足すので、ハイブリッドでない ISO には
+            こちらを使ってください。
+        confidence: 9
+        reference:
+          - docs/2-write-an-image/01-iso-and-hybrid/en.md
+          - docs/2-write-an-image/01-iso-and-hybrid/cn.md
+          - docs/2-write-an-image/01-iso-and-hybrid/ja.md

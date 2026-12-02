@@ -1,0 +1,256 @@
+id: x-osiso-3-install-a-system-01-boot-from-usb
+
+data:
+  - name:
+      en: booting the stick
+      cn: 启动 U 盘
+      ja: USB の起動
+    qa:
+      - id: how-do-i-boot-from-usb
+        question:
+          en: How do I boot from a USB stick?
+          cn: 怎么从 U 盘启动？
+          ja: USB から起動するには？
+        answer:
+          en: >
+            Plug the stick into the machine you want to install, power on, and
+            repeatedly tap your vendor's boot menu key — F12 on Dell, Lenovo,
+            Acer, Gigabyte, Toshiba and IBM, F9 on HP, F8 on ASUS, F11 on MSI.
+            On Intel Macs hold Option at power-on. Choose the USB entry in the
+            menu that appears. This changes no settings; the machine boots its
+            internal disk again on the next power-up.
+          cn: >
+            把 U 盘插进你要安装的那台机器，开机，然后反复点按你厂商的启动菜单键 ——
+            Dell、Lenovo、Acer、Gigabyte、Toshiba 和 IBM 是 F12，HP 是 F9，ASUS 是 F8，
+            MSI 是 F11。Intel Mac 开机时按住 Option。在弹出的菜单里选 U 盘那一项。
+            这个操作不改动任何设置，下次开机机器还是启动内置硬盘。
+          ja: >
+            インストールしたい機械に USB メモリを挿し、電源を入れて、ベンダーの
+            ブートメニューキーを連打する — Dell、Lenovo、Acer、Gigabyte、Toshiba、
+            IBM は F12、HP は F9、ASUS は F8、MSI は F11。Intel Mac では電源入れる
+            際に Option を長押し。出たメニューで USB を選ぶ。この操作は設定を
+            変えないので、次の起動では内蔵ディスクが起動する。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/01-boot-from-usb/en.md
+          - docs/3-install-a-system/01-boot-from-usb/cn.md
+          - docs/3-install-a-system/01-boot-from-usb/ja.md
+
+      - id: how-do-i-find-the-boot-key-on-an-unknown-machine
+        question:
+          en: How do I find the boot key on a machine I do not recognize?
+          cn: 不认识的机器，怎么找启动菜单键？
+          ja: 見覚えのない機械のブートキーはどう 찾는？
+        answer:
+          en: >
+            Identify the vendor from the logo on the laptop lid, the front panel
+            of a desktop, or the model sticker on the back. If the machine is
+            unbranded, the likely candidates are Dell, HP, Lenovo and ASUS.
+            There is no universally correct answer, so just try F12, F8, F11,
+            F9, Esc and Del in turn, pressing repeatedly from the moment you
+            press the power button.
+          cn: >
+            看笔记本机盖上的 logo、台式机的前面板或者背面的型号贴纸来确认厂商。如果
+            机器没有品牌，最可能的候选是 Dell、HP、Lenovo 和 ASUS。没有永远正确的答案，
+            所以就依次试 F12、F8、F11、F9、Esc 和 Del，从按下电源键的那一刻起反复点按。
+          ja: >
+            ノート PC の蓋のロゴ、デスクトップの前面パネル、背面の型番ステッカーから
+            ベンダーを特定する。ブランドがなければ候補の大半は Dell、HP、Lenovo、
+            ASUS だ。普遍に正しい答えはないので、F12、F8、F11、F9、Esc、Del の順に
+            試し、電源を押した瞬間から連打する。
+        confidence: 7
+        reference:
+          - docs/3-install-a-system/01-boot-from-usb/en.md
+          - docs/3-install-a-system/01-boot-from-usb/cn.md
+          - docs/3-install-a-system/01-boot-from-usb/ja.md
+
+      - id: how-do-i-make-the-usb-boot-permanent
+        question:
+          en: How do I make the machine boot from USB every time?
+          cn: 怎么让机器每次都从 U 盘启动？
+          ja: 毎回 USB から起動するには？
+        answer:
+          en: >
+            Enter firmware setup with the setup key — Del or F2 on most machines,
+            F1 on IBM and some Lenovo — and find the boot configuration section,
+            named `Boot`, `Boot Option #1`, `Boot Override` or `Startup`. Move
+            the USB entry above the internal drive and save with F10. Only do
+            this if you boot the stick regularly; for a one-off install the
+            boot menu key is simpler and changes nothing.
+          cn: >
+            按设置键进入固件设置 —— 多数机器是 Del 或 F2，IBM 和部分 Lenovo 是 F1 ——
+            找到启动配置那一节，名字可能是 `Boot`、`Boot Option #1`、`Boot Override` 或
+            `Startup`。把 USB 条目挪到内置硬盘前面，用 F10 保存。只有你经常从 U 盘启动
+            时才值得这么做；只是装一次的话，启动菜单键更简单，而且不改动任何设置。
+          ja: >
+            設定キーでファームウェア設定に入る — 多くの機械では Del か F2、IBM と一部の
+            Lenovo では F1 — ブート設定の節（`Boot`、`Boot Option #1`、
+            `Boot Override`、`Startup` など）を探す。USB の項目を内蔵ドライブより上へ
+            移動し、F10 で保存する。USB から毎回起動する場合にだけ这么做。とりあえず
+            一度インストールするだけなら、ブートメニューキーのほうが単純で設定も
+            変えない。
+        confidence: 8
+        reference:
+          - docs/3-install-a-system/01-boot-from-usb/en.md
+          - docs/3-install-a-system/01-boot-from-usb/cn.md
+          - docs/3-install-a-system/01-boot-from-usb/ja.md
+
+  - name:
+      en: what should appear on screen
+      cn: 屏幕上应该出现什么
+      ja: 画面に出るべきもの
+    qa:
+      - id: what-should-i-see-when-the-usb-boots
+        question:
+          en: What should I see when the stick boots successfully?
+          cn: U 盘成功启动后应该看到什么？
+          ja: USB が正常に起動したら何が出る？
+        answer:
+          en: >
+            The distribution's own boot menu, not a file browser. Ubuntu, Debian
+            and Fedora show GRUB, with entries such as `Try or Install Ubuntu` and
+            an "Advanced options" line. FreeBSD and OpenBSD show the BSD boot
+            menu, a plain text list of kernel and loader options with a countdown.
+            If you instead see Windows Boot Manager or the internal drive's GRUB,
+            the firmware never offered the stick at all.
+          cn: >
+            发行版自己的启动菜单，而不是文件管理器。Ubuntu、Debian 和 Fedora 显示 GRUB，
+            里面有 `Try or Install Ubuntu` 之类的条目和一行 "Advanced options"。
+            FreeBSD 和 OpenBSD 显示 BSD 启动菜单，一个列出内核和引导器选项的纯文本
+            菜单，带倒计时。如果你看到的是 Windows Boot Manager 或内置硬盘的 GRUB，
+            说明固件根本没把 U 盘列出来。
+          ja: >
+            ファイルマネージャーではなく、ディストリビューション自身のブートメニューが
+            出る。Ubuntu、Debian、Fedora では GRUB で、`Try or Install Ubuntu` などの
+            項目と "Advanced options" の行がある。FreeBSD と OpenBSD では BSD
+            ブートメニュー — カーネルとローダーの項目が並ぶテキストメニューで
+            カウントダウンつき。Windows Boot Manager や内蔵ディスクの GRUB が見えたなら、
+            ファームウェアが USB を提示していない。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/01-boot-from-usb/en.md
+          - docs/3-install-a-system/01-boot-from-usb/cn.md
+          - docs/3-install-a-system/01-boot-from-usb/ja.md
+
+      - id: how-do-i-know-if-i-booted-in-uefi-or-legacy-mode
+        question:
+          en: How do I know whether I booted in UEFI or legacy mode?
+          cn: 怎么知道自己是以 UEFI 还是 legacy 模式启动的？
+          ja: UEFI 起動か legacy 起動かは 어떻게分かるか？
+        answer:
+          en: >
+            On Linux, run `ls /sys/firmware/efi`. In UEFI mode it prints a
+            directory listing, usually `efivars`; in legacy BIOS mode the path
+            does not exist and you get no output. On Windows, open `msinfo32`
+            and read the "BIOS Mode" field, which says "UEFI" or "Legacy".
+            The mode matters because the disk must be partitioned to match it:
+            GPT with an EFI System Partition for UEFI, msdos/MBR for legacy.
+          cn: >
+            在 Linux 上执行 `ls /sys/firmware/efi`。UEFI 模式下会打印一个目录列表，
+            通常是 `efivars`；legacy BIOS 模式下这个路径不存在，什么都不输出。
+            在 Windows 上打开 `msinfo32`，看 "BIOS Mode" 那一项，写着 "UEFI" 或
+            "Legacy"。这个模式很重要，因为磁盘分区必须与它匹配：UEFI 需要 GPT 加
+            EFI 系统分区，legacy 需要 msdos/MBR。
+          ja: >
+            Linux では `ls /sys/firmware/efi` を実行する。UEFI モードなら通常
+            `efivars` というディレクトリ一覧が出て、legacy BIOS モードではパスが
+            存在せず何も返らない。Windows では `msinfo32` を開いて "BIOS Mode" を
+            読むと "UEFI" か "Legacy" と表示される。このモードは重要で、ディスクの
+            パーティションが一致していなければならない。UEFI は GPT と EFI
+            システムパーティション、legacy は msdos/MBR を要する。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/01-boot-from-usb/en.md
+          - docs/3-install-a-system/01-boot-from-usb/cn.md
+          - docs/3-install-a-system/01-boot-from-usb/ja.md
+
+      - id: why-wont-the-machine-boot-from-usb-at-all
+        question:
+          en: The machine refuses to boot from USB. What is wrong?
+          cn: 机器完全不从 U 盘启动，怎么回事？
+          ja: マシンが USB からまったく起動しません。原因は何？
+        answer:
+          en: >
+            Two causes cover nearly every case. Secure Boot rejects an image
+            that is not signed by a key in the firmware's trust store, showing a
+            "Secure Boot violated" message — disable it in the `Security` or
+            `Boot` section of setup, and turn it back on afterwards. Second,
+            some firmware has an option literally named "Allow Boot from USB"
+            set to Disabled; enable it in setup and retry.
+          cn: >
+            几乎所有情况都出在这两个原因上。一是 Secure Boot 拒绝没有被固件信任库中
+            密钥签名的镜像，会显示"Secure Boot 违规"—— 在设置界面的 `Security` 或
+            `Boot` 一节关掉它，装完记得再打开。二是有些固件里有字面就叫
+            "Allow Boot from USB" 的选项且默认是 Disabled，打开它再重试。
+          ja: >
+            ほとんどは二つの原因のいずれかだ。Secure Boot がファームウェアの信頼
+            ストアに無い鍵で署名されたイメージを拒否し、「Secure Boot 違反」と
+            表示する — 設定の `Security` または `Boot` の節で無効にし、インストール
+            後は元に戻すこと。次に、一部のファームウェアには "Allow Boot from USB"
+            という名前の項目が Disabled になっている— それを有効にして再試行する。
+        confidence: 8
+        reference:
+          - docs/3-install-a-system/01-boot-from-usb/en.md
+          - docs/3-install-a-system/01-boot-from-usb/cn.md
+          - docs/3-install-a-system/01-boot-from-usb/ja.md
+
+      - id: can-i-use-an-image-written-on-a-mac
+        question:
+          en: Can I write the image on a Mac and boot it on a PC?
+          cn: 我可以在 Mac 上写镜像，然后在 PC 上启动吗？
+          ja: Mac で書いたイメージを PC で起動できるか？
+        answer:
+          en: >
+            Writing an amd64 image on a Mac produces an amd64 stick — the
+            machine you write on is irrelevant to what the stick can boot. The
+            stick boots only amd64 PCs. The reverse also holds: a stick written
+            from an arm64 image boots arm64 hardware, such as Raspberry Pi 4
+            and 5. Compare `uname -m` on the target machine with the image
+            filename: `x86_64` means amd64, `aarch64` means arm64.
+          cn: >
+            在 Mac 上写 amd64 镜像，得到的是一根 amd64 的 U 盘—— 你在哪台机器上写跟
+            它能启动什么无关。这根 U 盘只能启动 amd64 的 PC。反过来也成立：arm64
+            镜像写出的 U 盘只能启动 arm64 硬件，比如树莓派 4 和 5。对照目标机器上的
+            `uname -m` 与镜像文件名：`x86_64` 对应 amd64，`aarch64` 对应 arm64。
+          ja: >
+            Mac で amd64 イメージを書けば amd64 の USB ができる — 書いた機械は
+            その USB が何を起動できるかに無関係だ。その USB は amd64 の PC だけを
+            起動する。逆も成り立ち、arm64 イメージの USB は Raspberry Pi 4 や 5 の
+            ような arm64 ハードウェアだけを起動する。対象の機械で `uname -m` を実行し、
+            イメージファイル名と突き合わせろ。`x86_64` は amd64、`aarch64` は arm64 を
+            意味する。
+        confidence: 8
+        reference:
+          - docs/3-install-a-system/01-boot-from-usb/en.md
+          - docs/3-install-a-system/01-boot-from-usb/cn.md
+          - docs/3-install-a-system/01-boot-from-usb/ja.md
+
+      - id: can-apple-silicon-macs-boot-linux
+        question:
+          en: Can an Apple Silicon Mac boot a Linux image?
+          cn: Apple Silicon Mac 能启动 Linux 镜像吗？
+          ja: Apple Silicon Mac は Linux イメージを起動できますか？
+        answer:
+          en: >
+            No, not an x86_64 one. Apple Silicon has a different architecture and
+            a different bootloader, and there is no BIOS mode, no compatibility
+            layer and no firmware setting that changes this. You need the arm64
+            build of the distribution — a different file from the amd64 ISO of
+            the same release. The same applies to Raspberry Pi, which needs
+            arm64 or armhf images rather than amd64.
+          cn: >
+            x86_64 的不行。Apple Silicon 架构不同、引导程序不同，没有 BIOS 模式、
+            没有兼容层，也没有任何固件设置能改变这一点。你需要发行版的 arm64 版本
+            —— 那是和同一发行版 amd64 ISO 不同的另一个文件。树莓派同理，需要
+            arm64 或 armhf 镜像而不是 amd64。
+          ja: >
+            x86_64 のイメージは不可能だ。Apple Silicon はアーキテクチャもブート
+            ローダーも異なり、BIOS モードも互換層も、それを変えるファームウェア設定も
+            存在しない。そのディストリビューションの arm64 版が必要 — 同じリリースの
+            amd64 ISO とは別のファイルだ。Raspberry Pi も同様に、amd64 ではなく
+            arm64 または armhf のイメージを必要とする。
+        confidence: 9
+        reference:
+          - docs/3-install-a-system/01-boot-from-usb/en.md
+          - docs/3-install-a-system/01-boot-from-usb/cn.md
+          - docs/3-install-a-system/01-boot-from-usb/ja.md

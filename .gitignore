@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+
+# 构建产物
+public/a/
+public/docs/
+public/nav.json
+public/llms.txt
+public/sitemap.xml
